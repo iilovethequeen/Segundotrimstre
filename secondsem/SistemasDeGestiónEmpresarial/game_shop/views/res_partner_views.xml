@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_game_shop" model="ir.ui.view">
+        <field name="name">res.partner.form.game.shop</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Reservas Game Shop" name="game_orders">
+                    <group>
+                        <field name="game_order_count"/>
+                    </group>
+                    <field name="game_order_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="platform"/>
+                            <field name="order_date"/>
+                            <field name="amount_total"/>
+                            <field name="state"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

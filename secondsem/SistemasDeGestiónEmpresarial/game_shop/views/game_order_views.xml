@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_game_order_list" model="ir.ui.view">
+        <field name="name">game.order.list</field>
+        <field name="model">game.order</field>
+        <field name="arch" type="xml">
+            <list string="Reservas">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="platform"/>
+                <field name="order_date"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'draft'"
+                       decoration-warning="state == 'reserved'"
+                       decoration-primary="state == 'ready'"
+                       decoration-success="state == 'delivered'"
+                       decoration-danger="state == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_game_order_form" model="ir.ui.view">
+        <field name="name">game.order.form</field>
+        <field name="model">game.order</field>
+        <field name="arch" type="xml">
+            <form string="Reserva de Videojuegos">
+                <header>
+                    <button name="action_reserve" string="Reservar" type="object"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_ready" string="Marcar Listo" type="object"
+                            class="oe_highlight" invisible="state != 'reserved'"/>
+                    <button name="action_deliver" string="Entregar" type="object"
+                            class="oe_highlight" invisible="state != 'ready'"/>
+                    <button name="action_create_quotation" string="Crear presupuesto" type="object"
+                            class="btn-secondary" invisible="sale_order_id or state in ('draft', 'cancelled')"/>
+                    <button name="action_cancel" string="Cancelar" type="object"
+                            invisible="state in ('delivered', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,reserved,ready,delivered"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="platform"/>
+                        </group>
+                        <group>
+                            <field name="order_date"/>
+                            <field name="sale_order_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Líneas de reserva">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="quantity"/>
+                                    <field name="price_unit"/>
+                                    <field name="subtotal"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="amount_total"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_game_order_search" model="ir.ui.view">
+        <field name="name">game.order.search</field>
+        <field name="model">game.order</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Reservas">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter string="Borrador" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Reservado" name="reserved" domain="[('state', '=', 'reserved')]"/>
+                <filter string="Listo" name="ready" domain="[('state', '=', 'ready')]"/>
+                <filter string="Entregado" name="delivered" domain="[('state', '=', 'delivered')]"/>
+                <separator/>
+                <filter string="PS5" name="ps5" domain="[('platform', '=', 'ps5')]"/>
+                <filter string="Nintendo Switch" name="switch" domain="[('platform', '=', 'switch')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter string="Estado" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Plataforma" name="group_platform" context="{'group_by': 'platform'}"/>
+                    <filter string="Cliente" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_game_order" model="ir.actions.act_window">
+        <field name="name">Reservas</field>
+        <field name="res_model">game.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

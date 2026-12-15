@@ -1,0 +1,5 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+access_game_order_employee,game.order.employee,model_game_order,group_game_employee,1,1,1,0
+access_game_order_manager,game.order.manager,model_game_order,group_game_manager,1,1,1,1
+access_game_order_line_employee,game.order.line.employee,model_game_order_line,group_game_employee,1,1,1,0
+access_game_order_line_manager,game.order.line.manager,model_game_order_line,group_game_manager,1,1,1,1

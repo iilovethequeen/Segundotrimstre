@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_game_shop_root"
+              name="Game Shop"
+              sequence="10"/>
+
+    <menuitem id="menu_game_orders"
+              name="Reservas"
+              parent="menu_game_shop_root"
+              action="action_game_order"
+              sequence="10"/>
+
+    <menuitem id="menu_game_catalog"
+              name="Catálogo"
+              parent="menu_game_shop_root"
+              action="action_game_catalog"
+              sequence="20"/>
+
+    <menuitem id="menu_game_packs"
+              name="Packs"
+              parent="menu_game_shop_root"
+              action="action_game_packs"
+              sequence="30"/>
+</odoo>

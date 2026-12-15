@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_form_game_shop" model="ir.ui.view">
+        <field name="name">product.template.form.game.shop</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Game Shop" name="game_shop">
+                    <group>
+                        <group string="Clasificación">
+                            <field name="game_kind"/>
+                            <field name="pegi_age"/>
+                        </group>
+                        <group string="Composición del Pack" invisible="game_kind != 'pack'">
+                            <field name="pack_console_id"/>
+                            <field name="pack_game_id"/>
+                            <field name="pack_accessory_id"/>
+                            <field name="pack_savings"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_game_catalog" model="ir.actions.act_window">
+        <field name="name">Catálogo</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <record id="action_game_packs" model="ir.actions.act_window">
+        <field name="name">Packs</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('game_kind', '=', 'pack')]</field>
+        <field name="context">{'default_game_kind': 'pack'}</field>
+    </record>
+</odoo>

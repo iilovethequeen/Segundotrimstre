@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="product_console_ps5" model="product.template">
+        <field name="name">PlayStation 5 Slim</field>
+        <field name="game_kind">console</field>
+        <field name="pegi_age">3</field>
+        <field name="list_price">499.99</field>
+    </record>
+
+    <record id="product_game_elden_ring" model="product.template">
+        <field name="name">Elden Ring</field>
+        <field name="game_kind">game</field>
+        <field name="pegi_age">16</field>
+        <field name="list_price">59.99</field>
+    </record>
+
+    <record id="product_game_zelda" model="product.template">
+        <field name="name">The Legend of Zelda: Tears of the Kingdom</field>
+        <field name="game_kind">game</field>
+        <field name="pegi_age">12</field>
+        <field name="list_price">69.99</field>
+    </record>
+
+    <record id="product_accessory_dualsense" model="product.template">
+        <field name="name">Mando DualSense Wireless</field>
+        <field name="game_kind">accessory</field>
+        <field name="pegi_age">3</field>
+        <field name="list_price">69.99</field>
+    </record>
+
+    <!-- Pack: 499.99 + 59.99 + 69.99 = 629.97 -> Pack price 579.99 -> Savings 49.98 -->
+    <record id="product_pack_ps5_elden" model="product.template">
+        <field name="name">Pack PS5 + Elden Ring + DualSense</field>
+        <field name="game_kind">pack</field>
+        <field name="pegi_age">16</field>
+        <field name="list_price">579.99</field>
+        <field name="pack_console_id" ref="product_console_ps5"/>
+        <field name="pack_game_id" ref="product_game_elden_ring"/>
+        <field name="pack_accessory_id" ref="product_accessory_dualsense"/>
+    </record>
+</odoo>

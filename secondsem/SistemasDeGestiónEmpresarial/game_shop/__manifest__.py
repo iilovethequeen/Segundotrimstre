@@ -1,0 +1,20 @@
+{
+    "name": "Game Shop",
+    "version": "18.0.1.0.0",
+    "summary": "Gestión de tienda de videojuegos y reservas",
+    "category": "Sales",
+    "license": "LGPL-3",
+    "depends": ["base", "product", "sale"],
+    "data": [
+        "security/security.xml",
+        "security/ir.model.access.csv",
+        "views/game_order_views.xml",
+        "views/product_template_views.xml",
+        "views/res_partner_views.xml",
+        "views/sale_order_views.xml",
+        "views/menu_views.xml",
+        "data/game_data.xml",
+    ],
+    "application": True,
+    "installable": True,
+}

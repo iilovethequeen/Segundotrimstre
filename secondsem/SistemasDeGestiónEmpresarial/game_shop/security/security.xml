@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_game_shop" model="ir.module.category">
+        <field name="name">Game Shop</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="group_game_employee" model="res.groups">
+        <field name="name">Empleado Tienda</field>
+        <field name="category_id" ref="module_category_game_shop"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record id="group_game_manager" model="res.groups">
+        <field name="name">Encargado Tienda</field>
+        <field name="category_id" ref="module_category_game_shop"/>
+        <field name="implied_ids" eval="[(4, ref('group_game_employee'))]"/>
+    </record>
+
+    <!-- Record Rules -->
+    <record id="rule_game_order_employee_own" model="ir.rule">
+        <field name="name">Empleado: solo sus propias reservas</field>
+        <field name="model_id" ref="model_game_order"/>
+        <field name="groups" eval="[(4, ref('group_game_employee'))]"/>
+        <field name="domain_force">[('create_uid', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_game_order_manager_all" model="ir.rule">
+        <field name="name">Encargado: todas las reservas</field>
+        <field name="model_id" ref="model_game_order"/>
+        <field name="groups" eval="[(4, ref('group_game_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+</odoo>
