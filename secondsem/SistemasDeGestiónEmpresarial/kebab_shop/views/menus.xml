@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_kebab_root" name="Kebab Shop" sequence="60"
+              groups="kebab_shop.group_kebab_employee,kebab_shop.group_kebab_manager"/>
+    <menuitem id="menu_kebab_carta" name="Carta" parent="menu_kebab_root" sequence="10"/>
+    <menuitem id="menu_kebab_products" name="Productos" parent="menu_kebab_carta"
+              action="action_kebab_products" sequence="10"/>
+    <menuitem id="menu_kebab_menus" name="Menús" parent="menu_kebab_carta"
+              action="action_kebab_menus" sequence="20"/>
+    <menuitem id="menu_kebab_orders" name="Encargos" parent="menu_kebab_root"
+              action="action_kebab_order" sequence="20"/>
+</odoo>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Standard, sellable, no variants. Components first, menus after (menus point to them). -->
+    <record id="product_kebab_clasico" model="product.template">
+        <field name="name">Kebab clásico</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="list_price">5.50</field>
+        <field name="kebab_kind">main</field>
+    </record>
+    <record id="product_durum_pollo" model="product.template">
+        <field name="name">Dürüm de pollo</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="list_price">6.50</field>
+        <field name="kebab_kind">main</field>
+    </record>
+    <record id="product_patatas" model="product.template">
+        <field name="name">Patatas</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="list_price">2.00</field>
+        <field name="kebab_kind">side</field>
+    </record>
+    <record id="product_refresco" model="product.template">
+        <field name="name">Refresco</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="list_price">1.50</field>
+        <field name="kebab_kind">drink</field>
+    </record>
+
+    <record id="product_menu_kebab" model="product.template">
+        <field name="name">Menú Kebab</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="list_price">8.00</field>
+        <field name="kebab_kind">menu</field>
+        <field name="kebab_main_id" ref="product_kebab_clasico"/>
+        <field name="kebab_side_id" ref="product_patatas"/>
+        <field name="kebab_drink_id" ref="product_refresco"/>
+    </record>
+    <record id="product_menu_durum" model="product.template">
+        <field name="name">Menú Dürüm</field>
+        <field name="type">consu</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="list_price">9.00</field>
+        <field name="kebab_kind">menu</field>
+        <field name="kebab_main_id" ref="product_durum_pollo"/>
+        <field name="kebab_side_id" ref="product_patatas"/>
+        <field name="kebab_drink_id" ref="product_refresco"/>
+    </record>
+</odoo>

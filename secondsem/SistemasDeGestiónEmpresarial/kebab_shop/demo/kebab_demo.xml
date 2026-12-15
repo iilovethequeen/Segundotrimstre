@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="demo_partner_kebab" model="res.partner">
+        <field name="name">Cliente Demo Kebab</field>
+        <field name="email">cliente.demo@example.test</field>
+    </record>
+
+    <!-- Order 1: Pending. 2 x Menú Kebab + 1 x Dürüm = 22.50 -->
+    <record id="demo_order_pending" model="kebab.order">
+        <field name="name">ENC-DEMO-001</field>
+        <field name="partner_id" ref="demo_partner_kebab"/>
+        <field name="pickup_at" eval="(DateTime.today() + timedelta(days=1)).strftime('%Y-%m-%d 12:00:00')"/>
+        <field name="state">pending</field>
+        <field name="notes">Encargo de ejemplo pendiente.</field>
+    </record>
+    <record id="demo_order_pending_line1" model="kebab.order.line">
+        <field name="order_id" ref="demo_order_pending"/>
+        <field name="product_id" search="[('product_tmpl_id', '=', ref('kebab_shop.product_menu_kebab'))]"/>
+        <field name="quantity">2</field>
+        <field name="unit_price">8.00</field>
+    </record>
+    <record id="demo_order_pending_line2" model="kebab.order.line">
+        <field name="order_id" ref="demo_order_pending"/>
+        <field name="product_id" search="[('product_tmpl_id', '=', ref('kebab_shop.product_durum_pollo'))]"/>
+        <field name="quantity">1</field>
+        <field name="unit_price">6.50</field>
+    </record>
+
+    <!-- Order 2: Preparing. 1 x Menú Dürüm + 1 x Refresco = 10.50 -->
+    <record id="demo_order_preparing" model="kebab.order">
+        <field name="name">ENC-DEMO-002</field>
+        <field name="partner_id" ref="demo_partner_kebab"/>
+        <field name="pickup_at" eval="(DateTime.today() + timedelta(days=1)).strftime('%Y-%m-%d 14:00:00')"/>
+        <field name="state">preparing</field>
+    </record>
+    <record id="demo_order_preparing_line1" model="kebab.order.line">
+        <field name="order_id" ref="demo_order_preparing"/>
+        <field name="product_id" search="[('product_tmpl_id', '=', ref('kebab_shop.product_menu_durum'))]"/>
+        <field name="quantity">1</field>
+        <field name="unit_price">9.00</field>
+    </record>
+    <record id="demo_order_preparing_line2" model="kebab.order.line">
+        <field name="order_id" ref="demo_order_preparing"/>
+        <field name="product_id" search="[('product_tmpl_id', '=', ref('kebab_shop.product_refresco'))]"/>
+        <field name="quantity">1</field>
+        <field name="unit_price">1.50</field>
+    </record>
+</odoo>

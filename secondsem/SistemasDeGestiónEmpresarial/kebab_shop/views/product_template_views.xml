@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 1. Inherit the STANDARD product form (opened from Sales > Products > Products).
+         New "Kebab Shop" tab at the end of the main notebook. -->
+    <record id="product_template_form_view_kebab" model="ir.ui.view">
+        <field name="name">product.template.form.kebab</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Kebab Shop" name="kebab_shop">
+                    <group>
+                        <field name="kebab_kind"/>
+                    </group>
+                    <group string="Composición del menú" invisible="kebab_kind != 'menu'">
+                        <field name="kebab_main_id" required="kebab_kind == 'menu'" options="{'no_create': True}"/>
+                        <field name="kebab_side_id" required="kebab_kind == 'menu'" options="{'no_create': True}"/>
+                        <field name="kebab_drink_id" required="kebab_kind == 'menu'" options="{'no_create': True}"/>
+                        <field name="kebab_savings"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 2. List views -->
+    <record id="view_kebab_product_list" model="ir.ui.view">
+        <field name="name">kebab.product.list</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="kebab_kind"/>
+                <field name="list_price"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_kebab_menu_list" model="ir.ui.view">
+        <field name="name">kebab.menu.list</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="list_price"/>
+                <field name="kebab_savings"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- 3. Search view: name + type, filters by type, group by type -->
+    <record id="view_kebab_product_search" model="ir.ui.view">
+        <field name="name">kebab.product.search</field>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="kebab_kind"/>
+                <filter name="filter_main" string="Plato" domain="[('kebab_kind', '=', 'main')]"/>
+                <filter name="filter_side" string="Acompañamiento" domain="[('kebab_kind', '=', 'side')]"/>
+                <filter name="filter_drink" string="Bebida" domain="[('kebab_kind', '=', 'drink')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_kind" string="Tipo" context="{'group_by': 'kebab_kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- 4. Two different actions on the same model -->
+    <record id="action_kebab_products" model="ir.actions.act_window">
+        <field name="name">Productos</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kebab_kind', 'in', ['main', 'side', 'drink'])]</field>
+        <field name="context">{'default_kebab_kind': 'main'}</field>
+        <field name="search_view_id" ref="view_kebab_product_search"/>
+    </record>
+    <record id="action_kebab_products_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_kebab_product_list"/>
+        <field name="act_window_id" ref="action_kebab_products"/>
+    </record>
+    <record id="action_kebab_products_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="product.product_template_only_form_view"/>
+        <field name="act_window_id" ref="action_kebab_products"/>
+    </record>
+
+    <record id="action_kebab_menus" model="ir.actions.act_window">
+        <field name="name">Menús</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kebab_kind', '=', 'menu')]</field>
+        <field name="context">{'default_kebab_kind': 'menu'}</field>
+        <field name="search_view_id" ref="view_kebab_product_search"/>
+    </record>
+    <record id="action_kebab_menus_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_kebab_menu_list"/>
+        <field name="act_window_id" ref="action_kebab_menus"/>
+    </record>
+    <record id="action_kebab_menus_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="product.product_template_only_form_view"/>
+        <field name="act_window_id" ref="action_kebab_menus"/>
+    </record>
+</odoo>

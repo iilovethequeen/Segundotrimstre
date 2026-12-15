@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_kebab" model="ir.ui.view">
+        <field name="name">res.partner.form.kebab</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Kebab Shop" name="kebab_shop"
+                      groups="kebab_shop.group_kebab_employee,kebab_shop.group_kebab_manager">
+                    <field name="kebab_order_ids" readonly="1">
+                        <list create="0" edit="0" delete="0">
+                            <field name="name"/>
+                            <field name="pickup_at"/>
+                            <field name="state"/>
+                            <field name="amount_total"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

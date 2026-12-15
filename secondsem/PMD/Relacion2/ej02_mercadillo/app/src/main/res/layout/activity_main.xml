@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <EditText android:id="@+id/etCliente" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="Cliente" android:inputType="textPersonName" />
+    <EditText android:id="@+id/etUnidades" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="Unidades (1-50)" android:inputType="number" />
+    <EditText android:id="@+id/etPrecio" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="Precio por unidad (0-200)"
+        android:inputType="numberDecimal" />
+    <Button android:id="@+id/btnAgregar" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="Añadir pedido" />
+
+    <TextView android:id="@+id/tvResumen" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:paddingVertical="8dp" android:textStyle="bold" />
+
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvPedidos"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+</LinearLayout>

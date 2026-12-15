@@ -1,0 +1,7 @@
+from odoo import fields, models
+
+
+class ResPartner(models.Model):
+    _inherit = 'res.partner'
+
+    kebab_order_ids = fields.One2many('kebab.order', 'partner_id', string='Encargos Kebab Shop')
